@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><h1>Hello, {{ g.user['full_name'] }}</h1><p>Your votings</p></section>
+<div class="grid">
+  {% for e in votings %}
+  <article class="card">
+    <h2>{{ e['title'] }}</h2>
+    <p><span class="pill {{ e['state'] }}">{{ e['state'] }}</span>
+       <span class="pill">{{ 'You voted ✔' if e['has_voted'] else 'Not voted' }}</span></p>
+    <a class="button" href="{{ url_for('voting_page', eid=e['id']) }}">View candidates</a>
+    {% if e['state'] == 'released' %}<a class="button" href="{{ url_for('results', eid=e['id']) }}">Results</a>{% endif %}
+  </article>
+  {% else %}
+  <p>No votings for you yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
